@@ -1,0 +1,37 @@
+<h1>{{state_name}}</h1>
+<p>There are {{nursing_homes | length }} nursing homes in {{state_name}}</p>
+
+<ul>
+    {% for home in nursing_homes %}
+    <li><a href="/nursinghomes/{{home['CMS Certification Number (CCN)']}}">{{home['Provider Name_x']}}</a></li>
+    {% endfor %}
+</ul>
+
+<h2>Map of nursing homes in this state</h2>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+    #map { height: 300px; }
+</style>
+
+<div id="map"></div>
+
+<script type="text/javascript">
+    var map = L.map('map');
+    const bounds = L.latLngBounds([]);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    
+    {% for home in nursing_homes %}
+        marker = L.marker([{{home['Latitude']}}, {{home['Longitude']}}]).addTo(map)
+            .bindPopup({{ home['Provider Name_x'] | tojson }})
+
+        bounds.extend(marker.getLatLng());
+    {% endfor %}
+
+    map.fitBounds(bounds, { padding: [30, 30]});
+</script>

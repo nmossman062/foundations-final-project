@@ -1,0 +1,35 @@
+<h1>{{home['Provider Name_x']}}</h1>
+<h2>Penalties</h2>
+<p>Total penalties: {{home['Total Number of Penalties']}} </p>
+<p>Total fines: ${{home['Total Amount of Fines in Dollars']}}</p>
+<p>Payment denials: {{home['Number of Payment Denials']}}</p>
+<h2>Find them at...</h2>
+<p>Address: {{home['Provider Address_x']}}</p>
+<p>Municipality: {{home['City/Town']}}</p>
+<p>State: {{home['State_x']}}</p>
+<p>Phone: {{home['Telephone Number']}}</p>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <!-- Make sure you put this AFTER Leaflet's CSS -->
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+<style>
+    #map { height: 300px; }
+</style>
+
+<div id="map"></div>
+<script type="text/javascript">
+    var map = L.map('map').setView([{{home['Latitude']}}, {{home['Longitude']}}], 13);
+    
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    
+    L.marker([{{home['Latitude']}}, {{home['Longitude']}}]).addTo(map)
+    .bindPopup('Nursing home name: <strong>' + {{ home['Provider Name_x'] | tojson }} + '</strong>')
+    .openPopup();
+</script>
